@@ -1,0 +1,13 @@
+# Local-only files that must never be uploaded to Vercel (when deploying from Git these are not in the repo anyway).
+**/.env
+**/.env.*
+!**/.env.example
+backend/.venv
+backend/uploads
+backend/*.db
+backend/*.db-*
+backend/.pytest_cache
+**/__pycache__
+frontend/node_modules
+frontend/dist
+.claude

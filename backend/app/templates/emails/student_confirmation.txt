@@ -1,0 +1,24 @@
+Thank you, {{ req.full_name }}!
+
+We've received your {{ app_name }} request and it is now under review.
+Our team will contact you on WhatsApp or by email to discuss the next steps.
+
+Your reference number: {{ reference }}
+Please quote this reference whenever you contact us.
+
+REQUEST SUMMARY
+Subject / module: {{ req.subject }}
+Assignment title: {{ req.assignment_title or "-" }}
+Submission date: {{ deadline_date }}{% if deadline_time %}, {{ deadline_time }}{% endif %}
+
+Project type: {{ project_type_label }}
+Support requested: {{ support_labels | join(", ") }}
+Documents: {{ req.uploaded_files | length }} file(s) received
+
+ESTIMATED PRICE
+Estimated price: {{ estimated_display }} (negotiable)
+
+Please note: your request has not yet been accepted. This price is an estimate and it is negotiable.
+We'll agree the final price with you after reviewing your request.
+
+{{ app_name }} provides academic guidance and support. You remain responsible for your own assessed academic work.

@@ -1,0 +1,43 @@
+{% macro section(title) %}
+<div style="margin:22px 0 8px 0;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#477BFF;">{{ title }}</div>
+{% endmacro %}
+
+{% macro row(label, value, strong=false) %}
+<tr>
+  <td style="padding:9px 0;border-bottom:1px solid #EEF1F7;width:42%;vertical-align:top;color:#6B7590;font-size:14px;">{{ label }}</td>
+  <td style="padding:9px 0;border-bottom:1px solid #EEF1F7;vertical-align:top;font-size:14px;color:#10172A;{% if strong %}font-weight:700;{% endif %}">{{ value if value else '—' }}</td>
+</tr>
+{% endmacro %}
+
+{% macro estimate_box(estimated_display) %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px;background:#F5F7FB;border-radius:14px;">
+  <tr>
+    <td style="padding:18px 20px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="font-size:16px;font-weight:700;">Estimated price<div style="margin-top:4px;font-size:12px;font-weight:600;color:#0E9F6E;">Negotiable</div></td>
+          <td align="right" style="font-size:22px;font-weight:800;color:#477BFF;">{{ estimated_display }}</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+{% endmacro %}
+
+{% macro price_box(weightage_display, additional_display, estimated_display, currency_label) %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px;background:#F5F7FB;border-radius:14px;">
+  <tr>
+    <td style="padding:18px 20px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+        <tr><td style="font-size:14px;color:#6B7590;padding:3px 0;">Assignment weightage</td><td align="right" style="font-size:14px;padding:3px 0;">{{ weightage_display }}</td></tr>
+        <tr><td style="font-size:14px;color:#6B7590;padding:3px 0;">Additional amount (fixed)</td><td align="right" style="font-size:14px;padding:3px 0;">+ {{ additional_display }}</td></tr>
+        <tr><td style="font-size:14px;color:#6B7590;padding:3px 0;">Currency</td><td align="right" style="font-size:14px;padding:3px 0;">{{ currency_label }}</td></tr>
+        <tr>
+          <td style="font-size:16px;font-weight:700;padding:10px 0 0 0;border-top:1px dashed #D5DBEA;">Estimated price</td>
+          <td align="right" style="font-size:22px;font-weight:800;padding:10px 0 0 0;border-top:1px dashed #D5DBEA;color:#477BFF;">{{ estimated_display }}</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+{% endmacro %}

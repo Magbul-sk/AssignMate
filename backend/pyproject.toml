@@ -1,0 +1,40 @@
+[project]
+name = "assignmate-backend"
+version = "1.0.0"
+description = "AssignMate REST API - academic support request intake, persistence and notifications."
+authors = [{ name = "AssignMate" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi (>=0.115.0,<1.0.0)",
+    "sqlalchemy (>=2.0.30,<3.0.0)",
+    "alembic (>=1.13.0,<2.0.0)",
+    "pydantic (>=2.7.0,<3.0.0)",
+    "pydantic-settings (>=2.3.0,<3.0.0)",
+    "email-validator (>=2.1.0,<3.0.0)",
+    "python-multipart (>=0.0.9)",
+    "jinja2 (>=3.1.4,<4.0.0)",
+    # Postgres driver (production database, e.g. Neon).
+    "psycopg[binary] (>=3.2.0,<4.0.0)",
+    # Vercel Blob storage for uploaded documents in production.
+    "vercel-blob (>=0.6.0,<1.0.0)",
+]
+
+# This is an application, not a library to publish: installers (Poetry locally, uv on Vercel) only install the
+# dependencies above and never try to build the project itself. (There is deliberately no [build-system] table:
+# building it as a package would fail.)
+[tool.poetry]
+package-mode = false
+
+[tool.uv]
+package = false
+
+# Local-only tools: the dev server and the test suite. Vercel does not need these.
+[tool.poetry.group.dev.dependencies]
+uvicorn = { version = ">=0.30.0,<1.0.0", extras = ["standard"] }
+pytest = "^8.2.0"
+httpx = ">=0.27.0"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]

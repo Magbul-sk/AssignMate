@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="AssignMate – Your Academic Support Partner. Personalised academic guidance, tutoring, research guidance and proofreading."
+    />
+    <title>AssignMate – Your Academic Support Partner</title>
+    <script>
+      // Apply the saved light/dark choice before the page paints, so it never flashes the wrong theme.
+      // No saved choice: follow the device's setting.
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('assignmate-theme')
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+          document.documentElement.classList.toggle('dark', dark)
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#161d22' : '#ffffff')
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

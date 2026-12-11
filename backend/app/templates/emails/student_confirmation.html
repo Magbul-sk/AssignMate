@@ -1,0 +1,51 @@
+{% extends "_base.html" %}
+{% from "_macros.html" import section, row, estimate_box %}
+
+{% block title %}Your AssignMate Request Has Been Received – {{ reference }}{% endblock %}
+{% block preheader %}Thanks {{ req.full_name }} — your request {{ reference }} is now under review.{% endblock %}
+{% block heading %}Thank you, {{ req.full_name }}!{% endblock %}
+{% block subheading %}We've received your request and it is now under review.{% endblock %}
+
+{% block content %}
+<p style="margin:0 0 14px 0;">Thanks for reaching out to {{ app_name }}. Our team will review your requirements and get in touch with you on WhatsApp or by email to discuss the next steps.</p>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EEF3FF;border:1px solid #D7E2FF;border-radius:14px;">
+  <tr>
+    <td style="padding:16px 20px;">
+      <div style="font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#477BFF;font-weight:700;">Your reference number</div>
+      <div style="margin-top:4px;font-size:22px;font-weight:800;letter-spacing:1px;color:#10172A;font-family:Consolas,'Courier New',monospace;">{{ reference }}</div>
+      <div style="margin-top:4px;font-size:13px;color:#6B7590;">Please quote this reference whenever you contact us.</div>
+    </td>
+  </tr>
+</table>
+
+{{ section("Request summary") }}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+  {{ row("Subject / module", req.subject, true) }}
+  {{ row("Assignment title", req.assignment_title) }}
+  {{ row("Submission date", deadline_date ~ (", " ~ deadline_time if deadline_time else "")) }}
+  {{ row("Project type", project_type_label) }}
+  {{ row("Support requested", support_labels | join(", ")) }}
+  {{ row("Documents", (req.uploaded_files | length) ~ " file(s) received") }}
+</table>
+
+{{ section("Estimated price") }}
+{{ estimate_box(estimated_display) }}
+
+<p style="margin:18px 0 0 0;padding:12px 16px;background:#FFF8E6;border:1px solid #FDE7B0;border-radius:12px;font-size:13px;color:#7A5B12;">
+  <strong>Please note:</strong> your request has not yet been accepted. This price is an <strong>estimate and it is negotiable</strong> – we'll agree the final price with you after reviewing your request.
+</p>
+
+<p style="margin:18px 0 0 0;font-size:13px;color:#6B7590;">
+  {{ app_name }} provides academic guidance and support, including tutoring, research guidance and proofreading. You remain responsible for your own assessed academic work.
+</p>
+{% endblock %}
+
+{% block footer %}
+{% if contact_email or contact_whatsapp %}
+Questions? {% if contact_email %}Email <a href="mailto:{{ contact_email }}" style="color:#477BFF;">{{ contact_email }}</a>{% endif %}{% if contact_email and contact_whatsapp %} or {% endif %}{% if contact_whatsapp %}WhatsApp <a href="https://wa.me/{{ contact_whatsapp }}" style="color:#477BFF;">+{{ contact_whatsapp }}</a>{% endif %}.
+{% else %}
+Questions? Simply reply to this email.
+{% endif %}
+You are receiving this email because you submitted a request on {{ app_name }}.
+{% endblock %}

@@ -1,0 +1,42 @@
+NEW ASSIGNMATE REQUEST
+Reference: {{ reference }}
+Submitted: {{ submitted_at }}
+
+STUDENT
+Full name: {{ req.full_name }}
+Email: {{ req.email }}
+WhatsApp: {{ req.country_code }} {{ req.whatsapp_number }} ({{ whatsapp_link }})
+
+ASSIGNMENT
+Subject / module: {{ req.subject }}
+Assignment title: {{ req.assignment_title or "-" }}
+Weightage: {{ weightage_display }}
+Submission date: {{ deadline_date }}
+Submission time: {{ deadline_time or "Not specified" }}
+Project type: {{ project_type_label }}
+
+SUPPORT REQUESTED
+{{ support_labels | join(", ") }}
+
+Description / requirements:
+{{ req.assignment_description }}
+{% if req.additional_notes %}
+
+Additional notes:
+{{ req.additional_notes }}
+{% endif %}
+
+DOCUMENTS
+{% if req.uploaded_files %}
+{% for f in req.uploaded_files %}
+- {{ f.original_name }}
+{% endfor %}
+{% else %}
+No documents uploaded.
+{% endif %}
+
+PRICING
+Weightage: {{ weightage_display }}
+Additional amount (fixed): {{ additional_display }}
+Currency: {{ currency_label }}
+Estimated price: {{ estimated_display }}

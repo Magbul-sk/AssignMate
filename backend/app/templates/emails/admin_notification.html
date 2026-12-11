@@ -1,0 +1,68 @@
+{% extends "_base.html" %}
+{% from "_macros.html" import section, row, price_box %}
+
+{% block title %}New AssignMate Request – {{ reference }}{% endblock %}
+{% block preheader %}{{ req.full_name }} submitted a {{ weightage_display }} {{ req.subject }} request.{% endblock %}
+{% block heading %}New request received{% endblock %}
+{% block subheading %}Reference <strong style="color:#FFFFFF;">{{ reference }}</strong> &middot; {{ submitted_at }}{% endblock %}
+
+{% block content %}
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin-bottom:6px;">
+  <tr>
+    <td style="padding-right:10px;">
+      <a href="{{ whatsapp_link }}" style="display:inline-block;background:#22C55E;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;border-radius:10px;">Message on WhatsApp</a>
+    </td>
+    <td>
+      <a href="mailto:{{ req.email }}?subject=AssignMate%20request%20{{ reference }}" style="display:inline-block;background:#477BFF;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;border-radius:10px;">Reply by email</a>
+    </td>
+  </tr>
+</table>
+
+{{ section("Student") }}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+  {{ row("Full name", req.full_name, true) }}
+  {{ row("Email", req.email) }}
+  {{ row("WhatsApp number", req.country_code ~ " " ~ req.whatsapp_number) }}
+</table>
+
+{{ section("Assignment") }}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+  {{ row("Subject / module", req.subject, true) }}
+  {{ row("Assignment title", req.assignment_title) }}
+  {{ row("Weightage", weightage_display) }}
+  {{ row("Submission date", deadline_date) }}
+  {{ row("Submission time", deadline_time or "Not specified") }}
+  {{ row("Project type", project_type_label) }}
+</table>
+
+{{ section("Support requested") }}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+  {{ row("Support types", support_labels | join(", ")) }}
+</table>
+<div style="margin-top:12px;font-size:13px;color:#6B7590;">Description / requirements</div>
+<div style="margin-top:4px;padding:14px 16px;background:#F5F7FB;border-radius:12px;font-size:14px;white-space:pre-wrap;">{{ req.assignment_description }}</div>
+{% if req.additional_notes %}
+<div style="margin-top:12px;font-size:13px;color:#6B7590;">Additional notes</div>
+<div style="margin-top:4px;padding:14px 16px;background:#F5F7FB;border-radius:12px;font-size:14px;white-space:pre-wrap;">{{ req.additional_notes }}</div>
+{% endif %}
+
+{{ section("Documents") }}
+{% if req.uploaded_files %}
+<ul style="margin:6px 0 0 0;padding-left:18px;font-size:14px;">
+  {% for f in req.uploaded_files %}
+  <li style="margin:3px 0;">{{ f.original_name }} <span style="color:#6B7590;">({{ (f.size_bytes / 1024) | round(1) }} KB)</span></li>
+  {% endfor %}
+</ul>
+<div style="margin-top:6px;font-size:12px;color:#6B7590;">Files are stored on the server under <code>uploads/{{ reference }}/</code>.</div>
+{% else %}
+<div style="font-size:14px;color:#6B7590;">No documents uploaded.</div>
+{% endif %}
+
+{{ section("Pricing (student's estimated price)") }}
+{{ price_box(weightage_display, additional_display, estimated_display, currency_label) }}
+<div style="margin-top:10px;font-size:12px;color:#6B7590;">Calculated on the server as weightage + fixed additional amount. Final price is subject to your review.</div>
+{% endblock %}
+
+{% block footer %}
+You received this because a new request was submitted on {{ app_name }}. Reply to this email to contact the student directly.
+{% endblock %}
